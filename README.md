@@ -230,3 +230,5 @@ custom properties. Es ~40 líneas de código y evita sumar peso al bundle por un
 podíamos lograr con lo que el proyecto ya tenía disponible (React + CSS).
 
 Todo queda listo para copiar, pegar, instalar y ejecutar sin pasos adicionales.
+#   T e a m - B S C L  
+ 
