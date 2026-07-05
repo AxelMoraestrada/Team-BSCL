@@ -34,7 +34,7 @@ export const MEMBERS = [
 // Edita aquí los enlaces reales de tus redes sociales.
 export const SOCIAL_LINKS = {
   discord: 'https://discord.gg/gnj3AParu',
-  tiktok: 'https://www.tiktok.com/@apolobs1',
-  instagram: 'https://www.instagram.com/el_team_bscl',
+  tiktok: 'https://www.tiktok.com/@teambscl12?is_from_webapp=1&sender_device=pc',
+  instagram: 'https://www.instagram.com/team.bscl?utm_source=qr&igsh=MXQ0MHpmZ3h3YmN1Mw==',
   whatsapp: 'https://chat.whatsapp.com/HgCkBZkUDGn2PcMqDc5V8W',
 }
