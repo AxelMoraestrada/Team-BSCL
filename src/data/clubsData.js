@@ -20,7 +20,7 @@ export const CLUBS = [
     name: 'DIBUJITOS',
     emoji: '🐦',
     description:
-      'Club destacado de la comunidad TEAM BSCL. Actualmente es el club con más copas dentro de la comunidad y se encuentra en el Top 99 de la región Perú.',
+      'Club destacado de la comunidad TEAM BSCL. Actualmente es el club con más copas dentro de la comunidad y se encuentra en el Top 50 de la región Perú.',
     status: 'Activo',
     accent: 'red',
   },

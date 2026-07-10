@@ -7,7 +7,7 @@ const STATS = [
   { value: '6', label: 'Clubs', color: 'text-green-neon' },
   { value: '+230', label: 'Integrantes', color: 'text-red-neon' },
   {
-    value: 'Top 99',
+    value: 'Top 50',
     label: 'Región Perú',
     color: 'text-green-neon',
     note: 'Hito alcanzado por la comunidad TEAM BSCL dentro de la región Perú.',
@@ -90,7 +90,7 @@ export default function Hero() {
             </div>
 
             <p className="text-[0.78rem] text-steel/70 mt-3 max-w-[420px] mx-auto lg:mx-0">
-              Top 99 región Perú: hito alcanzado por la comunidad TEAM BSCL.
+              Top 50 región Perú: hito alcanzado por la comunidad TEAM BSCL.
             </p>
           </motion.div>
 
