@@ -1,33 +1,60 @@
-# TEAM BSCL — Comunidad de Brawl Stars (React + Vite + Tailwind)
+# TEAM BSCL 🐉
 
-Página web oficial de **TEAM BSCL**, comunidad de Brawl Stars formada por varios clubs, construida
-con React, Vite, Tailwind CSS y Framer Motion. Estilo visual gaming / esports inspirado en el logo
-del dragón, con un mensaje enfocado en comunidad, eventos y premios.
+Página web oficial de **TEAM BSCL**, una comunidad de *Brawl Stars* formada por varios clubs. El sitio presenta la identidad de la comunidad, sus clubs, miembros destacados, eventos, premios y canales de contacto.
+
+El proyecto está desarrollado con **React**, **Vite**, **Tailwind CSS** y **Framer Motion**, con una estética gaming/esports inspirada en el logo del dragón de TEAM BSCL.
+
+## ✨ Características principales
+
+- Diseño gaming completamente responsivo.
+- Animaciones de entrada y microinteracciones.
+- Cards con efecto holográfico 3D que sigue el cursor.
+- Presentación de los seis clubs de la comunidad.
+- Sección de miembros destacados.
+- Eventos internos, retos semanales y premios.
+- Accesos a Discord, TikTok, Instagram y WhatsApp.
+- SEO, Open Graph y Twitter Card configurados.
+- Compatibilidad con la preferencia `prefers-reduced-motion`.
+- Carga diferida de imágenes fuera del primer bloque visible.
+
+## 🛠️ Tecnologías utilizadas
+
+- **React** — construcción de la interfaz mediante componentes.
+- **Vite** — entorno de desarrollo y compilación.
+- **Tailwind CSS** — estilos y diseño responsivo.
+- **Framer Motion** — animaciones y transiciones.
+- **Lucide React** — iconos generales del sitio.
+- **React Icons** — iconos de redes sociales.
+
+El efecto holográfico 3D no utiliza librerías adicionales. Está desarrollado con un hook propio de React y propiedades CSS.
 
 ## 📁 Estructura del proyecto
 
-```
+```text
 team-bscl-react/
-├── index.html                 ← HTML raíz de Vite (fuentes + SEO completo: meta tags, OG, Twitter Card)
+├── index.html
 ├── package.json
 ├── vite.config.js
-├── tailwind.config.js         ← paleta de colores y animaciones personalizadas
+├── tailwind.config.js
 ├── postcss.config.js
 ├── .gitignore
 └── src/
-    ├── main.jsx                ← punto de entrada de React
-    ├── App.jsx                 ← ensambla todas las secciones
-    ├── index.css                ← Tailwind + estilos globales (glow, clip-paths, holo-card, glass-panel)
+    ├── main.jsx
+    ├── App.jsx
+    ├── index.css
     ├── hooks/
-    │   └── useTilt3D.js         ← hook del efecto holográfico 3D (sin librerías externas)
+    │   └── useTilt3D.js
     ├── assets/
-    │   ├── logo.png             ← 👉 tu logo del dragón (optimizado, 310 KB)
-    │   ├── brawl-pass.png       ← 👉 imagen del premio Brawl Pass (sección Eventos y Premios)
-    │   └── miembro1-4.png       ← fotos de perfil de los miembros destacados (optimizadas)
+    │   ├── logo.png
+    │   ├── brawl-pass.png
+    │   ├── miembro1.png
+    │   ├── miembro2.png
+    │   ├── miembro3.png
+    │   └── miembro4.png
     ├── data/
-    │   ├── teamData.js          ← miembros destacados y links de redes (edítalo aquí)
-    │   ├── clubsData.js         ← los 6 clubs de la comunidad (edítalo aquí)
-    │   └── eventsData.js        ← tipos de eventos internos (torneos, retos, comunidad)
+    │   ├── teamData.js
+    │   ├── clubsData.js
+    │   └── eventsData.js
     └── components/
         ├── Navbar.jsx
         ├── Hero.jsx
@@ -44,191 +71,286 @@ team-bscl-react/
         └── SectionHeading.jsx
 ```
 
-## 🐉 Dónde colocar el logo
-
-El logo ya viene incluido en `src/assets/logo.png`. Si quieres reemplazarlo por otra versión:
-
-1. Copia tu archivo de imagen dentro de `src/assets/`.
-2. Si lo nombras igual (`logo.png`), no necesitas tocar nada más.
-3. Si le pones otro nombre, abre `src/components/Navbar.jsx` y `src/components/Hero.jsx` y cambia
-   esta línea al inicio del archivo:
-   ```js
-   import logo from '../assets/logo.png'
-   ```
-   por el nombre de tu archivo, por ejemplo `import logo from '../assets/mi-logo.png'`.
-
-El logo se usa automáticamente en dos lugares: pequeño en el **Navbar** y grande en el **Hero**.
-
-## 🐲 Sección Nuestros Clubs
-
-La comunidad TEAM BSCL está formada por 6 clubs, cada uno con su propia card en la sección
-**Nuestros Clubs** (`src/components/Clubs.jsx`). Los 6 clubs ya vienen cargados en
-**`src/data/clubsData.js`**:
-
-- Club #2JU9QGOPP 🛡️
-- Team\|BSCL 🐉 (club principal)
-- DIBUJITOS 🐦
-- Sugar Blossom 🌸
-- TB\|Ruffs 🐶🍷
-- The Punisher ☠️
-
-Para editar el nombre, emoji, descripción o estado de cualquier club, o para agregar uno nuevo,
-solo edita ese archivo — no necesitas tocar `Clubs.jsx` ni `ClubCard.jsx`. Las cards son puramente
-informativas: muestran el club como parte de la comunidad TEAM BSCL, sin botones ni enlaces de
-unión o redirección (ese flujo vive solo en la sección **Contacto**).
-
-## 🏆 Sección Eventos y Premios
-
-La imagen del premio (`src/assets/brawl-pass.png`) se usa como elemento visual principal de la
-sección **Eventos y Premios** (`src/components/EventsAndPrizes.jsx`), dentro de una card destacada
-con glow dorado. Ya viene incluida, recortada y optimizada con fondo transparente.
-
-Si quieres reemplazarla por otra imagen de premio:
-
-1. Copia tu archivo dentro de `src/assets/` (idealmente en PNG con fondo transparente).
-2. Si lo nombras igual (`brawl-pass.png`), no necesitas tocar nada más.
-3. Si le pones otro nombre, abre `src/components/EventsAndPrizes.jsx` y cambia esta línea:
-   ```js
-   import brawlPass from '../assets/brawl-pass.png'
-   ```
-
-Los tres tipos de evento (Torneos internos, Retos semanales, Eventos de comunidad) están
-centralizados en **`src/data/eventsData.js`**, junto con su premio asociado, por si quieres editar
-los textos o agregar un cuarto tipo de evento.
-
-## 🧑‍🤝‍🧑 Sección Miembros Destacados
-
-Los 4 miembros destacados ya están completos en **`src/data/teamData.js`**, en el array
-`MEMBERS`, con su foto real (recortada de su perfil del juego), nombre, club, main brawler y
-etiqueta:
-
-```js
-{
-  image: 'miembro1.png',   // nombre del archivo dentro de src/assets/
-  name: 'Nombre real',
-  club: 'Nombre del club',
-  brawler: 'Main brawler',
-  tag: 'Etiqueta',         // se muestra como badge sobre la imagen
-}
-```
-
-**Para actualizar o agregar un miembro más adelante:**
-1. Coloca la imagen dentro de `src/assets/` (puede ser una captura de perfil recortada, como las
-   4 actuales, o cualquier foto vertical).
-2. Edita o agrega su objeto correspondiente en `MEMBERS` con nombre, club, main brawler y etiqueta.
-3. No necesitas tocar `PlayerCard.jsx` ni `Players.jsx` — el componente detecta automáticamente
-   la imagen por nombre de archivo.
-
-La card de cada miembro muestra: imagen grande de perfil, la etiqueta (badge sobre la imagen), y
-debajo el nombre, club y main brawler. No se muestran copas, ID ni ranking.
-
-## ✏️ Dónde editar redes sociales
-
-Las redes sociales están centralizadas en **`src/data/teamData.js`**:
-- `SOCIAL_LINKS` → reemplaza las URLs de ejemplo por tus enlaces reales de Discord, TikTok,
-  Instagram y WhatsApp (el de WhatsApp debe tener el formato `https://wa.me/51XXXXXXXXX`).
-
-No necesitas tocar ningún componente para actualizar esta información.
-
-## 🎴 Efecto holográfico 3D (holo-card)
-
-Las cards de **Clubs**, **Miembros Destacados**, el **Hero** (marco del logo) y el premio
-destacado de **Eventos y Premios** tienen un efecto de inclinación 3D que sigue al cursor, como
-una carta holográfica del propio juego. Está hecho con `src/hooks/useTilt3D.js` (un hook propio,
-sin librerías) + las clases `.holo-card-wrap`, `.holo-card` y `.holo-card-shine` en `index.css`.
-
-- Se **desactiva automáticamente** en pantallas táctiles (no hay cursor real) y si la persona
-  tiene activada la preferencia de sistema "reducir movimiento".
-- Es sutil a propósito (5-8 grados de inclinación máxima) para que se sienta premium sin marear.
-- Si quieres aplicarlo a una card nueva, solo necesitas: `const tilt = useTilt3D(8)` y pasar
-  `ref={tilt.ref} onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave}` al contenedor,
-  envuelto en un `<div className="holo-card-wrap">` exterior.
-
-**Nota honesta:** no tengo forma de abrir un navegador real en mi entorno de trabajo para
-verificar el render pixel-por-pixel en cada motor (Chrome/Firefox/Safari). El efecto usa
-`clip-path` y `transform: rotateX/rotateY` en el mismo elemento, lo cual es estándar en navegadores
-modernos, pero te recomiendo revisarlo tú mismo en Safari/iOS apenas lo despliegues, por si ese
-motor en particular necesita un ajuste menor.
-
-## 🔍 SEO
-
-`index.html` ya incluye:
-- Title y meta description con el copy que pediste.
-- Meta keywords.
-- Open Graph completo (title, description, image, url, locale, site_name) para que se vea bien
-  al compartir en WhatsApp, Discord o Facebook.
-- Twitter Card (`summary_large_image`).
-- `rel="canonical"` — **debes reemplazar `https://teambscl.com/` por tu dominio real** una vez
-  que publiques la página (búscalo con Ctrl+F en `index.html`, aparece 4 veces: canonical,
-  og:url, og:image y twitter:image).
-- La imagen de Open Graph (`og-image.png`) está referenciada pero **debes subir ese archivo a la
-  raíz de tu hosting** (puedes usar el mismo `logo.png` renombrado, o una imagen 1200×630
-  optimizada para redes sociales).
-
-Todas las imágenes tienen texto alternativo (`alt`) descriptivo, y las que están fuera del primer
-scroll (fotos de miembros, Brawl Pass) usan `loading="lazy"` para no ralentizar la carga inicial.
-La jerarquía de títulos es correcta: un solo `<h1>` (el título del Hero), `<h2>` para cada título
-de sección, `<h3>` para subtítulos dentro de cards.
-
 ## 🚀 Instalación y ejecución
 
-Necesitas tener [Node.js](https://nodejs.org) instalado (versión 18 o superior).
+### Requisitos
+
+- [Node.js](https://nodejs.org/) 18 o superior.
+- npm, incluido con Node.js.
+
+### Ejecutar el proyecto localmente
 
 ```bash
-# 1. Entra a la carpeta del proyecto
+# Clona el repositorio
+git clone URL-DE-TU-REPOSITORIO
+
+# Entra en la carpeta del proyecto
 cd team-bscl-react
 
-# 2. Instala las dependencias
+# Instala las dependencias
 npm install
 
-# 3. Inicia el servidor de desarrollo
+# Inicia el servidor de desarrollo
 npm run dev
 ```
 
-Esto abrirá la web en `http://localhost:5173`.
+La página estará disponible normalmente en:
 
-### Compilar para producción
+```text
+http://localhost:5173
+```
+
+## 📦 Compilación para producción
 
 ```bash
 npm run build
 ```
 
-Esto genera la carpeta `dist/` lista para subir a cualquier hosting (Vercel, Netlify, hosting
-tradicional, etc.). Para previsualizar el build de producción localmente:
+Vite generará la carpeta `dist/`, lista para publicarse en Vercel, Netlify u otro servicio de hosting.
+
+Para comprobar localmente la versión de producción:
 
 ```bash
 npm run preview
 ```
 
+## 🐉 Personalización del logo
+
+El logo principal se encuentra en:
+
+```text
+src/assets/logo.png
+```
+
+Para reemplazarlo conservando el mismo nombre, sustituye el archivo y no será necesario modificar el código.
+
+Si utilizas otro nombre, actualiza la importación en `Navbar.jsx` y `Hero.jsx`:
+
+```js
+import logo from '../assets/mi-logo.png'
+```
+
+El logo aparece en el menú de navegación y como elemento principal del Hero.
+
+## 🛡️ Nuestros Clubs
+
+Los clubs se administran desde:
+
+```text
+src/data/clubsData.js
+```
+
+La comunidad incluye actualmente:
+
+- Club `#2JU9QGOPP` 🛡️
+- Team\|BSCL 🐉
+- DIBUJITOS 🐦
+- Sugar Blossom 🌸
+- TB\|Ruffs 🐶🍷
+- The Punisher ☠️
+
+Desde `clubsData.js` puedes cambiar el nombre, emoji, descripción o estado de cada club, así como agregar nuevos registros. No es necesario modificar `Clubs.jsx` ni `ClubCard.jsx`.
+
+Las cards son informativas y no incluyen botones para unirse. El contacto con la comunidad se gestiona únicamente desde la sección **Contacto**.
+
+## 🏆 Eventos y Premios
+
+La imagen principal del premio está ubicada en:
+
+```text
+src/assets/brawl-pass.png
+```
+
+Se recomienda usar un archivo PNG optimizado y con fondo transparente. Si cambias el nombre del archivo, actualiza la importación en `EventsAndPrizes.jsx`:
+
+```js
+import brawlPass from '../assets/nuevo-premio.png'
+```
+
+Los tipos de evento y sus premios se administran desde:
+
+```text
+src/data/eventsData.js
+```
+
+El proyecto incluye tres categorías:
+
+- Torneos internos.
+- Retos semanales.
+- Eventos de comunidad.
+
+## 🧑‍🤝‍🧑 Miembros Destacados
+
+Los datos de los integrantes se encuentran en el array `MEMBERS` de:
+
+```text
+src/data/teamData.js
+```
+
+Ejemplo de registro:
+
+```js
+{
+  image: 'miembro1.png',
+  name: 'Nombre del miembro',
+  club: 'Nombre del club',
+  brawler: 'Main brawler',
+  tag: 'Etiqueta'
+}
+```
+
+Cada card muestra:
+
+- Imagen de perfil.
+- Etiqueta o función dentro de la comunidad.
+- Nombre del miembro.
+- Club al que pertenece.
+- Main brawler.
+
+Para añadir un integrante, coloca su imagen en `src/assets/` y agrega un nuevo objeto al array `MEMBERS`. No es necesario modificar `Players.jsx` ni `PlayerCard.jsx`.
+
+## 🌐 Redes sociales
+
+Los enlaces están centralizados en `SOCIAL_LINKS`, dentro de:
+
+```text
+src/data/teamData.js
+```
+
+Reemplaza las direcciones de ejemplo por los enlaces oficiales de:
+
+- Discord.
+- TikTok.
+- Instagram.
+- WhatsApp.
+
+Para WhatsApp utiliza el formato internacional, sin espacios ni símbolos:
+
+```text
+https://wa.me/51XXXXXXXXX
+```
+
+## 🎴 Efecto holográfico 3D
+
+Las cards de clubs, miembros destacados, el marco del logo y el premio principal cuentan con un efecto de inclinación 3D.
+
+La lógica se encuentra en:
+
+```text
+src/hooks/useTilt3D.js
+```
+
+Los estilos relacionados están definidos en `src/index.css` mediante las clases:
+
+```text
+.holo-card-wrap
+.holo-card
+.holo-card-shine
+```
+
+Para aplicarlo a un componente nuevo:
+
+```jsx
+const tilt = useTilt3D(8)
+
+return (
+  <div className="holo-card-wrap">
+    <div
+      ref={tilt.ref}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+      className="holo-card"
+    >
+      <div className="holo-card-shine" />
+      {/* Contenido de la card */}
+    </div>
+  </div>
+)
+```
+
+El efecto:
+
+- Se desactiva en dispositivos táctiles.
+- Respeta la preferencia de movimiento reducido del sistema.
+- Utiliza una inclinación sutil para mantener una experiencia cómoda.
+
+Se recomienda comprobar el resultado en Safari y dispositivos iOS después del despliegue.
+
+## 🔍 SEO y redes sociales
+
+El archivo `index.html` incluye:
+
+- Título y meta descripción.
+- Meta keywords.
+- URL canónica.
+- Open Graph para WhatsApp, Discord y Facebook.
+- Twitter Card de imagen grande.
+- Idioma y configuración regional.
+- Jerarquía semántica de títulos.
+- Textos alternativos en las imágenes.
+
+La estructura utiliza un solo `h1` en el Hero, títulos `h2` para las secciones y `h3` para los subtítulos de las cards.
+
+### Antes de publicar
+
+Reemplaza `https://teambscl.com/` por la dirección real de la página en las siguientes etiquetas de `index.html`:
+
+- `canonical`.
+- `og:url`.
+- `og:image`.
+- `twitter:image`.
+
+También debes colocar una imagen para compartir en redes en la carpeta `public/`:
+
+```text
+public/og-image.png
+```
+
+Para obtener una mejor vista previa al compartir el enlace, se recomienda una imagen de **1200 × 630 px** optimizada.
+
 ## 🎨 Identidad visual
 
-| Color              | Hex       | Uso                                  |
-|---------------------|-----------|---------------------------------------|
-| Fondo principal      | `#0B0F19` | Fondo base de toda la página           |
-| Fondo secundario     | `#111827` | Secciones alternas (Nosotros, Eventos) |
-| Verde neón           | `#B7FF1A` | Acentos, glow, CTA principal           |
-| Rojo neón            | `#FF1E2D` | Acentos secundarios, glow, alertas     |
-| Gris metálico        | `#BFC7D5` | Texto de cuerpo                        |
-| Blanco               | `#FFFFFF` | Títulos                                |
+| Color | Código | Uso principal |
+| --- | --- | --- |
+| Fondo principal | `#0B0F19` | Fondo general de la página |
+| Fondo secundario | `#111827` | Secciones alternas |
+| Verde neón | `#B7FF1A` | CTA, detalles y efectos glow |
+| Rojo neón | `#FF1E2D` | Acentos secundarios |
+| Gris metálico | `#BFC7D5` | Texto de cuerpo |
+| Blanco | `#FFFFFF` | Títulos y elementos destacados |
 
-Tipografías: **Orbitron** (display/títulos) y **Rajdhani** (texto de cuerpo), ambas cargadas desde
-Google Fonts en `index.html`.
+Las tipografías utilizadas son:
 
-## 🧩 Librerías usadas
+- **Orbitron** para títulos y elementos de estilo gaming.
+- **Rajdhani** para textos y contenido general.
 
-Estas ya estaban en el proyecto, ninguna es nueva en esta actualización:
+Ambas fuentes se cargan desde Google Fonts en `index.html`.
 
-- **framer-motion** → animaciones de entrada al hacer scroll y micro-interacciones (hover de
-  botones, rotación del Brawl Pass, etc.). Se queda porque ya estructura toda la animación de
-  scroll-reveal del sitio; quitarla significaría reescribir esa lógica a mano sin ganar nada.
-- **lucide-react** → iconos de la sección Nosotros, Eventos y Clubs.
-- **react-icons** (`react-icons/fa`) → iconos de Discord, TikTok, Instagram y WhatsApp.
+## 🌍 Despliegue
 
-**El efecto 3D holográfico nuevo NO usa ninguna librería** (ni `react-tilt`, ni `vanilla-tilt`,
-ni similares) — está hecho a mano en `useTilt3D.js` con matemática simple de rotación + CSS
-custom properties. Es ~40 líneas de código y evita sumar peso al bundle por un efecto que ya
-podíamos lograr con lo que el proyecto ya tenía disponible (React + CSS).
+El proyecto puede publicarse fácilmente en **Vercel**:
 
-Todo queda listo para copiar, pegar, instalar y ejecutar sin pasos adicionales.
-#   T e a m - B S C L  
+1. Sube el código a un repositorio de GitHub.
+2. Inicia sesión en [Vercel](https://vercel.com/).
+3. Importa el repositorio.
+4. Verifica que el framework seleccionado sea **Vite**.
+5. Confirma `npm run build` como comando de compilación.
+6. Confirma `dist` como directorio de salida.
+7. Publica el proyecto.
+
+## 📌 Datos que debes actualizar
+
+Antes de presentar o publicar el sitio, revisa lo siguiente:
+
+- URL del repositorio en el comando `git clone`.
+- Enlaces oficiales de las redes sociales.
+- Número oficial de WhatsApp.
+- Dominio real en las etiquetas SEO.
+- Imagen `public/og-image.png`.
+- Información e imágenes de los miembros destacados.
+- Datos actuales de los clubs, eventos y premios.
+
+---
+
+Desarrollado para la comunidad **TEAM BSCL** 🐉
  
